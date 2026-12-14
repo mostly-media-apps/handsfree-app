@@ -1,12 +1,44 @@
-# HandsFree
+<p align="center">
+  <a href="https://handsfree.one">
+    <img src="assets/banner.jpg" alt="HandsFree — Control your Mac by voice, offline by default" width="100%" />
+  </a>
+</p>
 
-Control your Mac by voice. Fully offline by default.
+<p align="center">
+  <a href="https://handsfree.one"><strong>handsfree.one</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/mostly-media-apps/handsfree-app/issues/new?template=bug.yml">Report a bug</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/mostly-media-apps/handsfree-app/issues/new?template=feature.yml">Request a feature</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/mostly-media-apps/handsfree-app/discussions">Discussions</a>
+  &nbsp;·&nbsp;
+  <a href="https://handsfree.one/rewards">Bug rewards</a>
+</p>
 
-This repository is where you report bugs, ask for features and ask questions. The app's source code isn't here.
+---
 
-- **Get HandsFree:** [handsfree.one](https://handsfree.one)
-- **Report a bug:** [open a bug report](../../issues/new?template=bug.yml)
-- **Ask for a feature:** [open a feature request](../../issues/new?template=feature.yml), or vote on ideas in [Discussions](../../discussions)
-- **Private matters** (licence keys, refunds, anything personal): email support@handsfree.one
+Public feedback and bug tracker for **HandsFree** (voice control for Apple Silicon Macs on macOS 26+). The app's source code is private; this repository is where you report bugs, request features, and follow fixes.
 
-Before posting logs, check them: issues here are public.
+> [!TIP]
+> **Help fix a bug, give a friend HandsFree.**
+> If your report helps us fix a bug or a crash, we send you a free HandsFree licence to give to a friend. [How it works →](https://handsfree.one/rewards)
+
+## Where to report
+
+| What you need | Best place |
+|---|---|
+| **Crash or bug with logs** | In HandsFree, choose **Settings → General → Report a problem** (opens an email draft to `bugs@handsfree.one` with the last 24 hours of logs and crash reports — you see everything before pressing Send). |
+| **Public bug report** | [Open a bug report](https://github.com/mostly-media-apps/handsfree-app/issues/new?template=bug.yml) here so others can follow the fix. |
+| **Feature request or idea** | [Request a feature](https://github.com/mostly-media-apps/handsfree-app/issues/new?template=feature.yml) or join [Discussions](https://github.com/mostly-media-apps/handsfree-app/discussions). |
+| **Licences, refunds, or anything private** | Email [support@handsfree.one](mailto:support@handsfree.one). Never post a licence key in a public issue. |
+
+## Before posting logs publicly
+
+Issues here are public. Check any log snippet before pasting it so it does not include private window titles, contact names, or licence keys. For anything private, use the in-app **Report a problem** email draft instead.
+
+## Requirements
+
+- Apple Silicon Mac (M1 or newer)
+- macOS 26 or newer
+- One-time licence for up to 3 personal Macs — [handsfree.one](https://handsfree.one)

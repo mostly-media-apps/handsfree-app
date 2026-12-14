@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Bug rewards — earn a free licence for a friend
+    url: https://handsfree.one/rewards
+    about: Helpful bug and crash reports earn a free HandsFree licence to give to a friend.
   - name: Licence, refund or anything private
     url: mailto:support@handsfree.one
     about: Email us. Never post a licence key in a public issue.

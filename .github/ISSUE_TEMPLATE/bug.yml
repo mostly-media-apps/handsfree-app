@@ -1,0 +1,39 @@
+name: Bug report
+description: Something in HandsFree doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Don't paste licence keys, email addresses or anything you said that's private."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you said or did, what you expected, and what HandsFree did instead.
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: HandsFree version
+      description: Menu bar icon → Settings → General.
+      placeholder: "0.0.64"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "macOS 27.2"
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: App or website you were using
+      placeholder: "Safari on github.com"
+  - type: textarea
+    id: report
+    attributes:
+      label: Problem report
+      description: Optional. In HandsFree choose "Report a problem", check the zip, then drag it here. It contains recent logs, which include what you said and the names of on-screen buttons.

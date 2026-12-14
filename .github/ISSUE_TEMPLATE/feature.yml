@@ -1,0 +1,16 @@
+name: Feature request
+description: Something HandsFree should do.
+labels: [feature]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What would you like to do by voice?
+      description: Say what you're trying to get done, and in which app or website.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What happens today?
+      description: Optional. What you do now, or how HandsFree falls short.

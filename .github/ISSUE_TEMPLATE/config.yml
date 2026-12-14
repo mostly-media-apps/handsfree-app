@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Licence, refund or anything private
+    url: mailto:support@handsfree.one
+    about: Email us. Never post a licence key in a public issue.
+  - name: Ideas and questions
+    url: https://github.com/mostly-media-apps/handsfree-app/discussions
+    about: Share ideas, vote on requests and ask how to do something.

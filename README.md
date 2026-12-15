@@ -60,6 +60,11 @@ Issues here are public. Check any log snippet before pasting it so it does not i
 - macOS 26 or newer
 - One-time licence for up to 3 personal Macs — [handsfree.one](https://handsfree.one)
 
-## Linux & Windows community drivers (Rust, Apache-2.0)
+## Community Linux & Windows ports (Rust, Apache-2.0)
 
-Want voice control on Linux or Windows? The [`drivers/`](drivers/) folder contains an open-source **Apache-2.0 Rust workspace** with the driver protocol, a working mock stdio runner, and starter crates for **Linux (AT-SPI2 / Wayland / X11)** and **Windows (UI Automation / SendInput)** so the community can build platform drivers without waiting on us. Read [`drivers/README.md`](drivers/README.md) to get started.
+Want voice control on Linux or Windows? We maintain open-source **Apache-2.0 Rust app skeletons** on separate branches so the community can build native ports right away — complete with a runnable desktop UI, pluggable STT (Whisper HTTP / local CLI), pluggable Vision & Action models (Ollama, LM Studio, llama.cpp, OpenRouter, OpenAI), a live Screen Inspector, and a typed OS driver protocol:
+
+- **[`linux` branch](https://github.com/mostly-media-apps/handsfree-app/tree/linux)** — Rust workspace + starter driver for **AT-SPI2 / Wayland / X11**
+- **[`windows` branch](https://github.com/mostly-media-apps/handsfree-app/tree/windows)** — Rust workspace + starter driver for **Windows UI Automation / SendInput / WGC**
+
+The macOS app ([handsfree.one](https://handsfree.one)) and its private voice/decision engine remain closed source; everything on the `linux` and `windows` branches is Apache-2.0.

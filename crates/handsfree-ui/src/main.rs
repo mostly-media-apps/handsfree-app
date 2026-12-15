@@ -836,16 +836,16 @@ impl HandsFreeApp {
                             .corner_radius(CornerRadius::same(8))
                             .inner_margin(Margin::symmetric(10, 7))
                             .show(ui, |ui| {
-                                ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+                                ui.horizontal(|ui| {
                                     ui.spacing_mut().item_spacing = Vec2::new(6.0, 0.0);
-                                    let (dot_rect, _) =
-                                        ui.allocate_exact_size(Vec2::splat(8.0), Sense::hover());
-                                    ui.painter().circle_filled(dot_rect.center(), 3.5, dot_color);
                                     ui.label(
                                         RichText::new(status_text)
                                             .size(12.0)
                                             .color(t.text_secondary),
                                     );
+                                    let (dot_rect, _) =
+                                        ui.allocate_exact_size(Vec2::splat(8.0), Sense::hover());
+                                    ui.painter().circle_filled(dot_rect.center(), 3.5, dot_color);
                                 });
                             });
                     }

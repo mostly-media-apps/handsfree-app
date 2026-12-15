@@ -35,18 +35,6 @@ Everything below runs on your Mac. No audio, screenshots or text are sent to a s
   </picture>
 </p>
 
-```mermaid
-flowchart LR
-    V[You speak<br/>after the wake word] --> S[Speech to text<br/>on your Mac]
-    S --> I{Instant command?<br/>scroll, open, press, type}
-    I -->|yes| A
-    I -->|no| D[Local model on your Mac<br/>picks the target and the steps]
-    R[Reads the screen<br/>Accessibility names, on-screen text] --> D
-    R --> I
-    D --> A[Acts<br/>press, click, type, scroll]
-    A --> C[Checks the result<br/>on the fresh screen]
-    C -.->|missed| D
-```
 
 1. **Hear.** HandsFree listens for its wake word, then turns your words into text with on-device speech recognition.
 2. **Read.** It reads the window in front through macOS Accessibility: button names, fields, menus and links. With Screen Recording on, it can also read text drawn on screen.

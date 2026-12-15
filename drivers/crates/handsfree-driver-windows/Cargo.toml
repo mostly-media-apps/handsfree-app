@@ -1,0 +1,10 @@
+[package]
+name = "handsfree-driver-windows"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Windows platform driver skeleton (UI Automation, SendInput) for HandsFree"
+
+[dependencies]
+handsfree-protocol.workspace = true

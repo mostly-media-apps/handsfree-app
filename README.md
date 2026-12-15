@@ -59,3 +59,7 @@ Issues here are public. Check any log snippet before pasting it so it does not i
 - Apple Silicon Mac (M1 or newer)
 - macOS 26 or newer
 - One-time licence for up to 3 personal Macs — [handsfree.one](https://handsfree.one)
+
+## Linux & Windows community drivers (Rust, Apache-2.0)
+
+Want voice control on Linux or Windows? The [`drivers/`](drivers/) folder contains an open-source **Apache-2.0 Rust workspace** with the driver protocol, a working mock stdio runner, and starter crates for **Linux (AT-SPI2 / Wayland / X11)** and **Windows (UI Automation / SendInput)** so the community can build platform drivers without waiting on us. Read [`drivers/README.md`](drivers/README.md) to get started.

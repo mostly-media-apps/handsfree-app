@@ -28,6 +28,13 @@ Public feedback and bug tracker for **HandsFree** (voice control for Apple Silic
 
 Everything below runs on your Mac. No audio, screenshots or text are sent to a server, and it keeps working with Wi-Fi off.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.png">
+    <img src="assets/how-it-works-light.png" alt="How HandsFree works: you say it after the wake word, speech becomes text on your Mac, HandsFree reads the screen and picks what to press with an instant match or a local model, then presses it and checks the result, trying again on the fresh screen if it missed. It asks before anything you can't undo." width="100%">
+  </picture>
+</p>
+
 ```mermaid
 flowchart LR
     V[You speak<br/>after the wake word] --> S[Speech to text<br/>on your Mac]

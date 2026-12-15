@@ -209,45 +209,45 @@ fn apply_theme(ctx: &egui::Context, mode: Appearance) {
     visuals.faint_bg_color = t.raised;
     visuals.extreme_bg_color = t.input;
     visuals.override_text_color = Some(t.text_primary);
-    visuals.window_stroke = Stroke::new(1.0, t.hairline);
+    visuals.window_stroke = Stroke::new(1.0_f32, t.hairline);
     visuals.window_corner_radius = CornerRadius::same(12);
     visuals.window_shadow = egui::Shadow::NONE;
     visuals.popup_shadow = egui::Shadow::NONE;
 
     visuals.selection.bg_fill = t.accent_soft;
-    visuals.selection.stroke = Stroke::new(1.0, t.accent);
+    visuals.selection.stroke = Stroke::new(1.0_f32, t.accent);
 
     visuals.widgets.noninteractive.bg_fill = t.card;
     visuals.widgets.noninteractive.weak_bg_fill = t.raised;
-    visuals.widgets.noninteractive.bg_stroke = Stroke::new(1.0, t.hairline);
-    visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0, t.text_secondary);
+    visuals.widgets.noninteractive.bg_stroke = Stroke::new(1.0_f32, t.hairline);
+    visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0_f32, t.text_secondary);
     visuals.widgets.noninteractive.corner_radius = CornerRadius::same(8);
 
     visuals.widgets.inactive.bg_fill = t.raised;
     visuals.widgets.inactive.weak_bg_fill = t.raised;
-    visuals.widgets.inactive.bg_stroke = Stroke::new(1.0, t.hairline);
-    visuals.widgets.inactive.fg_stroke = Stroke::new(1.0, t.text_primary);
+    visuals.widgets.inactive.bg_stroke = Stroke::new(1.0_f32, t.hairline);
+    visuals.widgets.inactive.fg_stroke = Stroke::new(1.0_f32, t.text_primary);
     visuals.widgets.inactive.corner_radius = CornerRadius::same(8);
     visuals.widgets.inactive.expansion = 0.0;
 
     visuals.widgets.hovered.bg_fill = t.hover;
     visuals.widgets.hovered.weak_bg_fill = t.hover;
-    visuals.widgets.hovered.bg_stroke = Stroke::new(1.0, t.hairline_strong);
-    visuals.widgets.hovered.fg_stroke = Stroke::new(1.0, t.text_primary);
+    visuals.widgets.hovered.bg_stroke = Stroke::new(1.0_f32, t.hairline_strong);
+    visuals.widgets.hovered.fg_stroke = Stroke::new(1.0_f32, t.text_primary);
     visuals.widgets.hovered.corner_radius = CornerRadius::same(8);
     visuals.widgets.hovered.expansion = 0.0;
 
     visuals.widgets.active.bg_fill = t.accent_soft;
     visuals.widgets.active.weak_bg_fill = t.accent_soft;
-    visuals.widgets.active.bg_stroke = Stroke::new(1.0, t.accent);
-    visuals.widgets.active.fg_stroke = Stroke::new(1.0, t.text_primary);
+    visuals.widgets.active.bg_stroke = Stroke::new(1.0_f32, t.accent);
+    visuals.widgets.active.fg_stroke = Stroke::new(1.0_f32, t.text_primary);
     visuals.widgets.active.corner_radius = CornerRadius::same(8);
     visuals.widgets.active.expansion = 0.0;
 
     visuals.widgets.open.bg_fill = t.raised;
     visuals.widgets.open.weak_bg_fill = t.raised;
-    visuals.widgets.open.bg_stroke = Stroke::new(1.0, t.accent);
-    visuals.widgets.open.fg_stroke = Stroke::new(1.0, t.text_primary);
+    visuals.widgets.open.bg_stroke = Stroke::new(1.0_f32, t.accent);
+    visuals.widgets.open.fg_stroke = Stroke::new(1.0_f32, t.text_primary);
     visuals.widgets.open.corner_radius = CornerRadius::same(8);
 
     ctx.set_visuals(visuals);
@@ -256,7 +256,7 @@ fn apply_theme(ctx: &egui::Context, mode: Appearance) {
         s.spacing.button_padding = Vec2::new(12.0, 6.0);
         s.spacing.interact_size = Vec2::new(36.0, 28.0);
         s.spacing.text_edit_width = 240.0;
-        s.visuals.text_cursor.stroke = Stroke::new(1.5, t.accent);
+        s.visuals.text_cursor.stroke = Stroke::new(1.5_f32, t.accent);
     });
 }
 
@@ -457,7 +457,7 @@ impl HandsFreeApp {
         let t = self.theme();
         Frame::new()
             .fill(t.card)
-            .stroke(Stroke::new(1.0, t.hairline))
+            .stroke(Stroke::new(1.0_f32, t.hairline))
             .corner_radius(CornerRadius::same(12))
             .inner_margin(Margin::same(pad))
     }
@@ -470,7 +470,7 @@ impl HandsFreeApp {
                 .color(Color32::WHITE),
         )
         .fill(t.accent)
-        .stroke(Stroke::new(1.0, t.accent_hover))
+        .stroke(Stroke::new(1.0_f32, t.accent_hover))
         .corner_radius(CornerRadius::same(8))
         .min_size(size)
     }
@@ -483,7 +483,7 @@ impl HandsFreeApp {
                 .color(t.text_primary),
         )
         .fill(t.raised)
-        .stroke(Stroke::new(1.0, t.hairline))
+        .stroke(Stroke::new(1.0_f32, t.hairline))
         .corner_radius(CornerRadius::same(8))
         .min_size(size)
     }
@@ -494,7 +494,7 @@ impl HandsFreeApp {
         p.rect_filled(rect, CornerRadius::same(8), t.accent);
 
         let c = rect.center();
-        let stroke = Stroke::new(1.75, Color32::WHITE);
+        let stroke = Stroke::new(1.75_f32, Color32::WHITE);
         // Clean flat sound-wave / voice-ring geometric glyph (no glow, no gradient).
         p.line_segment(
             [Pos2::new(c.x - 6.5, c.y - 3.0), Pos2::new(c.x - 6.5, c.y + 3.0)],
@@ -513,7 +513,7 @@ impl HandsFreeApp {
 
     fn paint_nav_icon(painter: &egui::Painter, rect: Rect, tab: Tab, color: Color32) {
         let c = rect.center();
-        let s = Stroke::new(1.5, color);
+        let s = Stroke::new(1.5_f32, color);
         match tab {
             Tab::Control => {
                 // Terminal / command chevron + line
@@ -564,7 +564,7 @@ impl HandsFreeApp {
                 rect,
                 CornerRadius::same(8),
                 t.card,
-                Stroke::new(1.0, t.hairline),
+                Stroke::new(1.0_f32, t.hairline),
                 StrokeKind::Inside,
             );
             let bar = Rect::from_min_size(
@@ -610,7 +610,7 @@ impl HandsFreeApp {
         let mut chosen = None;
         Frame::new()
             .fill(t.input)
-            .stroke(Stroke::new(1.0, t.hairline))
+            .stroke(Stroke::new(1.0_f32, t.hairline))
             .corner_radius(CornerRadius::same(8))
             .inner_margin(Margin::same(3))
             .show(ui, |ui| {
@@ -627,7 +627,7 @@ impl HandsFreeApp {
                                 rect,
                                 CornerRadius::same(6),
                                 t.card,
-                                Stroke::new(1.0, t.hairline_strong),
+                                Stroke::new(1.0_f32, t.hairline_strong),
                                 StrokeKind::Inside,
                             );
                         } else if resp.hovered() {
@@ -662,7 +662,7 @@ impl HandsFreeApp {
         };
         Frame::new()
             .fill(bg)
-            .stroke(Stroke::new(1.0, fg.gamma_multiply(0.45)))
+            .stroke(Stroke::new(1.0_f32, fg.gamma_multiply(0.45)))
             .corner_radius(CornerRadius::same(6))
             .inner_margin(Margin::symmetric(10, 5))
             .show(ui, |ui| {
@@ -671,7 +671,7 @@ impl HandsFreeApp {
     }
 
     fn styled_text_edit(
-        &self,
+        t: Theme,
         ui: &mut egui::Ui,
         value: &mut String,
         hint: &str,
@@ -680,7 +680,7 @@ impl HandsFreeApp {
         password: bool,
     ) -> Response {
         let mut edit = egui::TextEdit::singleline(value)
-            .hint_text(RichText::new(hint).color(self.theme().text_muted))
+            .hint_text(RichText::new(hint).color(t.text_muted))
             .margin(Margin::symmetric(10, 8))
             .vertical_align(Align::Center);
         if password {
@@ -697,7 +697,7 @@ impl HandsFreeApp {
             .frame(
                 Frame::new()
                     .fill(t.sidebar)
-                    .stroke(Stroke::new(1.0, t.hairline))
+                    .stroke(Stroke::new(1.0_f32, t.hairline))
                     .inner_margin(Margin::symmetric(16, 20)),
             )
             .show(ctx, |ui| {
@@ -816,7 +816,7 @@ impl HandsFreeApp {
                                     .color(t.accent_ink),
                             )
                             .fill(t.accent_soft)
-                            .stroke(Stroke::new(1.0, t.accent))
+                            .stroke(Stroke::new(1.0_f32, t.accent))
                             .corner_radius(CornerRadius::same(8))
                             .min_size(Vec2::new(124.0, 34.0))
                         } else {
@@ -832,7 +832,7 @@ impl HandsFreeApp {
                         let status_text = if self.listening { "Listening" } else { "Ready" };
                         Frame::new()
                             .fill(t.card)
-                            .stroke(Stroke::new(1.0, t.hairline))
+                            .stroke(Stroke::new(1.0_f32, t.hairline))
                             .corner_radius(CornerRadius::same(8))
                             .inner_margin(Margin::symmetric(10, 7))
                             .show(ui, |ui| {
@@ -861,7 +861,7 @@ impl HandsFreeApp {
                         );
                         Frame::new()
                             .fill(t.card)
-                            .stroke(Stroke::new(1.0, t.hairline))
+                            .stroke(Stroke::new(1.0_f32, t.hairline))
                             .corner_radius(CornerRadius::same(8))
                             .inner_margin(Margin::symmetric(10, 7))
                             .show(ui, |ui| {
@@ -898,7 +898,8 @@ impl HandsFreeApp {
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing = Vec2::new(8.0, 0.0);
                 let input_w = (ui.available_width() - 96.0).max(160.0);
-                let resp = self.styled_text_edit(
+                let resp = Self::styled_text_edit(
+                    t,
                     ui,
                     &mut self.command_input,
                     "Try Click Compose, Scroll down, or Type hello",
@@ -926,7 +927,7 @@ impl HandsFreeApp {
                         RichText::new(sample).size(12.0).color(t.text_secondary),
                     )
                     .fill(t.raised)
-                    .stroke(Stroke::new(1.0, t.hairline))
+                    .stroke(Stroke::new(1.0_f32, t.hairline))
                     .corner_radius(CornerRadius::same(6))
                     .min_size(Vec2::new(0.0, 26.0));
                     if ui.add(chip).clicked() {
@@ -940,7 +941,7 @@ impl HandsFreeApp {
                 ui.add_space(12.0);
                 Frame::new()
                     .fill(t.accent_soft)
-                    .stroke(Stroke::new(1.0, t.accent.gamma_multiply(0.55)))
+                    .stroke(Stroke::new(1.0_f32, t.accent.gamma_multiply(0.55)))
                     .corner_radius(CornerRadius::same(8))
                     .inner_margin(Margin::symmetric(12, 8))
                     .show(ui, |ui| {
@@ -1012,7 +1013,7 @@ impl HandsFreeApp {
             ui.add_space(10.0);
             let divider_rect = ui.allocate_space(Vec2::new(ui.available_width(), 1.0)).1;
             ui.painter()
-                .line_segment([divider_rect.left_center(), divider_rect.right_center()], Stroke::new(1.0, t.hairline));
+                .line_segment([divider_rect.left_center(), divider_rect.right_center()], Stroke::new(1.0_f32, t.hairline));
             ui.add_space(10.0);
 
             if self.logs.is_empty() {
@@ -1048,7 +1049,7 @@ impl HandsFreeApp {
                         for entry in &self.logs {
                             Frame::new()
                                 .fill(t.raised)
-                                .stroke(Stroke::new(1.0, t.hairline))
+                                .stroke(Stroke::new(1.0_f32, t.hairline))
                                 .corner_radius(CornerRadius::same(8))
                                 .inner_margin(Margin::symmetric(12, 9))
                                 .show(ui, |ui| {
@@ -1149,7 +1150,7 @@ impl HandsFreeApp {
                             )
                             .fill(if active { t.accent_soft } else { t.raised })
                             .stroke(Stroke::new(
-                                1.0,
+                                1.0_f32,
                                 if active { t.accent } else { t.hairline },
                             ))
                             .corner_radius(CornerRadius::same(8))
@@ -1172,7 +1173,8 @@ impl HandsFreeApp {
                     ui.label(RichText::new("Base URL").size(12.0).color(t.text_muted));
                     ui.add_space(6.0);
                     let full_w = ui.available_width();
-                    self.styled_text_edit(
+                    Self::styled_text_edit(
+                        t,
                         ui,
                         &mut self.model_cfg.base_url,
                         "http://127.0.0.1:11434/v1",
@@ -1187,7 +1189,8 @@ impl HandsFreeApp {
                     ui.horizontal(|ui| {
                         ui.spacing_mut().item_spacing = Vec2::new(8.0, 0.0);
                         let field_w = (ui.available_width() - 132.0).max(160.0);
-                        self.styled_text_edit(
+                        Self::styled_text_edit(
+                            t,
                             ui,
                             &mut self.model_cfg.model,
                             "Type or select a model ID",
@@ -1245,7 +1248,7 @@ impl HandsFreeApp {
                                 )
                                 .fill(if selected { t.accent_soft } else { t.input })
                                 .stroke(Stroke::new(
-                                    1.0,
+                                    1.0_f32,
                                     if selected { t.accent } else { t.hairline },
                                 ))
                                 .corner_radius(CornerRadius::same(6))
@@ -1262,7 +1265,8 @@ impl HandsFreeApp {
                         ui.label(RichText::new("API key").size(12.0).color(t.text_muted));
                         ui.add_space(6.0);
                         let w = ui.available_width();
-                        self.styled_text_edit(
+                        Self::styled_text_edit(
+                            t,
                             ui,
                             &mut self.model_cfg.api_key,
                             "Paste your provider API key",
@@ -1337,7 +1341,7 @@ impl HandsFreeApp {
                             )
                             .fill(if active { t.accent_soft } else { t.raised })
                             .stroke(Stroke::new(
-                                1.0,
+                                1.0_f32,
                                 if active { t.accent } else { t.hairline },
                             ))
                             .corner_radius(CornerRadius::same(8))
@@ -1355,7 +1359,8 @@ impl HandsFreeApp {
                         SttMode::LocalCli => {
                             ui.label(RichText::new("CLI command").size(12.0).color(t.text_muted));
                             ui.add_space(6.0);
-                            self.styled_text_edit(
+                            Self::styled_text_edit(
+                                t,
                                 ui,
                                 &mut self.stt_cfg.cli_command,
                                 "whisper-cli or transcribe-cli",
@@ -1367,7 +1372,8 @@ impl HandsFreeApp {
                         SttMode::WhisperHttp | SttMode::OpenAiApi => {
                             ui.label(RichText::new("Endpoint").size(12.0).color(t.text_muted));
                             ui.add_space(6.0);
-                            self.styled_text_edit(
+                            Self::styled_text_edit(
+                                t,
                                 ui,
                                 &mut self.stt_cfg.endpoint,
                                 "http://127.0.0.1:8178/inference",
@@ -1455,7 +1461,8 @@ impl HandsFreeApp {
 
             ui.add_space(12.0);
             let search_w = ui.available_width();
-            self.styled_text_edit(
+            Self::styled_text_edit(
+                t,
                 ui,
                 &mut self.inspector_filter,
                 "Filter controls by name or role",
@@ -1487,7 +1494,7 @@ impl HandsFreeApp {
 
                         Frame::new()
                             .fill(t.raised)
-                            .stroke(Stroke::new(1.0, t.hairline))
+                            .stroke(Stroke::new(1.0_f32, t.hairline))
                             .corner_radius(CornerRadius::same(8))
                             .inner_margin(Margin::symmetric(12, 8))
                             .show(ui, |ui| {

@@ -2,7 +2,7 @@ use eframe::egui::{self, Color32, CornerRadius, Frame, Margin, RichText, Stroke,
 use handsfree_brain::{
     list_models, plan_action, test_model, test_stt, ModelConfig, ModelPreset, SttConfig, SttMode,
 };
-use handsfree_driver_linux::LinuxDriver;
+use handsfree_driver_windows::WindowsDriver;
 use handsfree_protocol::{
     dispatch, DriverPayload, DriverRequest, DriverResponse, MockDriver, ScreenSnapshot,
 };
@@ -29,7 +29,7 @@ enum Tab {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum ActiveDriver {
     Mock,
-    Linux,
+    Windows,
 }
 
 struct LogEntry {
@@ -46,7 +46,7 @@ struct HandsFreeApp {
     listening: bool,
     command_input: String,
     mock: MockDriver,
-    linux: LinuxDriver,
+    windows: WindowsDriver,
     model_cfg: ModelConfig,
     stt_cfg: SttConfig,
     discovered_models: Vec<String>,
@@ -75,7 +75,7 @@ impl HandsFreeApp {
             listening: false,
             command_input: String::from("Click Compose"),
             mock: MockDriver::new(),
-            linux: LinuxDriver::new(),
+            windows: WindowsDriver::new(),
             model_cfg: ModelConfig::default(),
             stt_cfg: SttConfig::default(),
             discovered_models: Vec::new(),
@@ -92,7 +92,7 @@ impl HandsFreeApp {
     fn dispatch_active(&mut self, req: DriverRequest) -> DriverResponse {
         match self.active_driver {
             ActiveDriver::Mock => dispatch(&mut self.mock, req),
-            ActiveDriver::Linux => dispatch(&mut self.linux, req),
+            ActiveDriver::Windows => dispatch(&mut self.windows, req),
         }
     }
 
@@ -215,18 +215,15 @@ impl HandsFreeApp {
         ui.horizontal(|ui| {
             ui.vertical(|ui| {
                 ui.label(
-                    RichText::new("HandsFree Open · Linux")
+                    RichText::new("HandsFree Open · Windows")
                         .size(18.0)
                         .strong()
                         .color(TEXT_PRIMARY),
                 );
                 ui.label(
-                    RichText::new(format!(
-                        "Apache-2.0 community skeleton · session: {}",
-                        self.linux.session().as_str()
-                    ))
-                    .size(12.0)
-                    .color(TEXT_MUTED),
+                    RichText::new("Apache-2.0 community skeleton · Win32 UI Automation / SendInput")
+                        .size(12.0)
+                        .color(TEXT_MUTED),
                 );
             });
 
@@ -251,7 +248,7 @@ impl HandsFreeApp {
                 egui::ComboBox::from_id_salt("driver_selector")
                     .selected_text(match self.active_driver {
                         ActiveDriver::Mock => "Driver: Mock",
-                        ActiveDriver::Linux => "Driver: Linux",
+                        ActiveDriver::Windows => "Driver: Windows",
                     })
                     .show_ui(ui, |ui| {
                         if ui
@@ -261,7 +258,7 @@ impl HandsFreeApp {
                             self.refresh_screen();
                         }
                         if ui
-                            .selectable_value(&mut self.active_driver, ActiveDriver::Linux, "Linux driver (AT-SPI2 / Wayland)")
+                            .selectable_value(&mut self.active_driver, ActiveDriver::Windows, "Windows driver (UI Automation)")
                             .changed()
                         {
                             self.refresh_screen();
@@ -339,7 +336,7 @@ impl HandsFreeApp {
                 ui.add_space(8.0);
                 ui.label(
                     RichText::new(
-                        "Mic capture hook: connect PipeWire / cpal audio input to handsfree-brain STT to stream live voice.",
+                        "Mic capture hook: connect WASAPI / cpal audio input to handsfree-brain STT to stream live voice.",
                     )
                     .size(12.0)
                     .color(ACCENT),
@@ -690,11 +687,11 @@ fn main() -> eframe::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([720.0, 560.0])
             .with_min_inner_size([560.0, 440.0])
-            .with_title("HandsFree Open · Linux"),
+            .with_title("HandsFree Open · Windows"),
         ..Default::default()
     };
     eframe::run_native(
-        "HandsFree Open · Linux",
+        "HandsFree Open · Windows",
         options,
         Box::new(|cc| Ok(Box::new(HandsFreeApp::new(cc)))),
     )

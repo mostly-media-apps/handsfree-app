@@ -1,10 +1,10 @@
-# HandsFree Open — Linux (Rust, Apache-2.0)
+# HandsFree Open — Windows (Rust, Apache-2.0)
 
-Community-built Rust skeleton app for desktop voice control on **Linux** (Wayland & X11).
+Community-built Rust skeleton app for desktop voice control on **Windows 10 & 11**.
 
-This branch gives contributors a runnable native Rust app, a live Screen Inspector, pluggable **Speech-to-Text (STT)**, pluggable **Vision & Action models** (Ollama, LM Studio, llama.cpp, OpenRouter, OpenAI), and a clean `PlatformDriver` trait ready for AT-SPI2, `xdg-desktop-portal`, `libei`, and X11 PRs.
+This branch gives contributors a runnable native Rust app, a live Screen Inspector, pluggable **Speech-to-Text (STT)**, pluggable **Vision & Action models** (Ollama, LM Studio, llama.cpp, OpenRouter, OpenAI), and a clean `PlatformDriver` trait ready for Windows UI Automation (`IUIAutomation`), `SendInput`, and Windows Graphics Capture PRs.
 
-> Looking for the macOS app? See the [`main` branch](https://github.com/mostly-media-apps/handsfree-app/tree/main) or [handsfree.one](https://handsfree.one). Looking for Windows? See the [`windows` branch](https://github.com/mostly-media-apps/handsfree-app/tree/windows).
+> Looking for the macOS app? See the [`main` branch](https://github.com/mostly-media-apps/handsfree-app/tree/main) or [handsfree.one](https://handsfree.one). Looking for Linux? See the [`linux` branch](https://github.com/mostly-media-apps/handsfree-app/tree/linux).
 
 ## Workspace layout
 
@@ -13,7 +13,7 @@ This branch gives contributors a runnable native Rust app, a live Screen Inspect
 ├── LICENSE                          # Apache-2.0
 ├── crates/
 │   ├── handsfree-protocol/          # PlatformDriver trait, JSON wire schema, MockDriver
-│   ├── handsfree-driver-linux/      # Linux starter driver (AT-SPI2, Wayland / X11)
+│   ├── handsfree-driver-windows/    # Windows starter driver (UI Automation, SendInput)
 │   ├── handsfree-brain/             # Pluggable STT + OpenAI-compatible LLM/Vision client
 │   ├── handsfree-ui/                # Native Rust desktop UI (Control, Models & STT, Inspector)
 │   └── handsfree-cli/               # Headless CLI & stdio JSON-RPC runner
@@ -21,15 +21,9 @@ This branch gives contributors a runnable native Rust app, a live Screen Inspect
 
 ## Quick start
 
-Requires Rust 1.80+. On Ubuntu/Debian, install the GUI dev headers first:
+Requires Rust 1.80+ with the MSVC toolchain.
 
-```bash
-sudo apt-get install -y libxkbcommon-dev libgtk-3-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
-```
-
-Run tests, launch the skeleton UI, or run the headless CLI:
-
-```bash
+```powershell
 cargo test --workspace
 cargo run -p handsfree-ui
 cargo run -p handsfree-cli -- --driver mock --run "Click Compose"
@@ -44,4 +38,4 @@ Open **Models & STT** inside the app:
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the Linux driver checklist (AT-SPI2 `read_screen`, `xdg-desktop-portal` Screenshot & RemoteDesktop, `libei`, XTest, PipeWire audio capture).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the Windows driver checklist (`IUIAutomation` `read_screen`, `InvokePattern`, Win32 `SendInput`, Windows Graphics Capture, WASAPI audio capture).

@@ -1,5 +1,5 @@
 use handsfree_brain::{plan_action, ModelConfig};
-use handsfree_driver_linux::LinuxDriver;
+use handsfree_driver_windows::WindowsDriver;
 use handsfree_protocol::{
     dispatch, DriverError, DriverPayload, DriverRequest, DriverResponse, MockDriver,
 };
@@ -8,23 +8,23 @@ use std::process::ExitCode;
 
 enum DriverChoice {
     Mock(MockDriver),
-    Linux(LinuxDriver),
+    Windows(WindowsDriver),
 }
 
 impl DriverChoice {
     fn from_name(name: &str) -> Result<Self, String> {
         match name {
             "mock" => Ok(Self::Mock(MockDriver::new())),
-            "linux" => Ok(Self::Linux(LinuxDriver::new())),
+            "windows" => Ok(Self::Windows(WindowsDriver::new())),
             "auto" => {
-                if cfg!(target_os = "linux") {
-                    Ok(Self::Linux(LinuxDriver::new()))
+                if cfg!(target_os = "windows") {
+                    Ok(Self::Windows(WindowsDriver::new()))
                 } else {
                     Ok(Self::Mock(MockDriver::new()))
                 }
             }
             other => Err(format!(
-                "unknown driver '{other}' (expected: auto, mock, linux)"
+                "unknown driver '{other}' (expected: auto, mock, windows)"
             )),
         }
     }
@@ -32,20 +32,20 @@ impl DriverChoice {
     fn handle(&mut self, req: DriverRequest) -> DriverResponse {
         match self {
             Self::Mock(d) => dispatch(d, req),
-            Self::Linux(d) => dispatch(d, req),
+            Self::Windows(d) => dispatch(d, req),
         }
     }
 }
 
 fn print_usage() {
     eprintln!(
-        "handsfree-driver — Linux community CLI & JSON-over-stdio runner (Apache-2.0)
+        "handsfree-driver — Windows community CLI & JSON-over-stdio runner (Apache-2.0)
 
 Usage:
-  handsfree-driver [--driver auto|mock|linux] --capabilities
-  handsfree-driver [--driver auto|mock|linux] --read-screen
-  handsfree-driver [--driver auto|mock|linux] --run \"Click Compose\"
-  handsfree-driver [--driver auto|mock|linux] --serve"
+  handsfree-driver [--driver auto|mock|windows] --capabilities
+  handsfree-driver [--driver auto|mock|windows] --read-screen
+  handsfree-driver [--driver auto|mock|windows] --run \"Click Compose\"
+  handsfree-driver [--driver auto|mock|windows] --serve"
     );
 }
 

@@ -2,7 +2,7 @@
 resolver = "2"
 members = [
     "crates/handsfree-protocol",
-    "crates/handsfree-driver-linux",
+    "crates/handsfree-driver-windows",
     "crates/handsfree-brain",
     "crates/handsfree-ui",
     "crates/handsfree-cli",
@@ -22,5 +22,5 @@ serde_json = "1"
 ureq = { version = "2", features = ["json"] }
 eframe = "0.31"
 handsfree-protocol = { path = "crates/handsfree-protocol" }
-handsfree-driver-linux = { path = "crates/handsfree-driver-linux" }
+handsfree-driver-windows = { path = "crates/handsfree-driver-windows" }
 handsfree-brain = { path = "crates/handsfree-brain" }

@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "Headless CLI and stdio JSON-RPC runner for HandsFree Linux community port"
+description = "Headless CLI and stdio JSON-RPC runner for HandsFree Windows community port"
 
 [[bin]]
 name = "handsfree-driver"
@@ -12,6 +12,6 @@ path = "src/main.rs"
 
 [dependencies]
 handsfree-protocol.workspace = true
-handsfree-driver-linux.workspace = true
+handsfree-driver-windows.workspace = true
 handsfree-brain.workspace = true
 serde_json.workspace = true

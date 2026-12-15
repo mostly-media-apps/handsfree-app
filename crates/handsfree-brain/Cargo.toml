@@ -1,0 +1,13 @@
+[package]
+name = "handsfree-brain"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Pluggable open STT and OpenAI-compatible Vision/Action model client for HandsFree community builds"
+
+[dependencies]
+handsfree-protocol.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ureq.workspace = true

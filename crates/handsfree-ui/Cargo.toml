@@ -1,0 +1,18 @@
+[package]
+name = "handsfree-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Open-source Rust desktop skeleton UI for HandsFree Linux community port"
+
+[[bin]]
+name = "handsfree-linux"
+path = "src/main.rs"
+
+[dependencies]
+eframe.workspace = true
+handsfree-protocol.workspace = true
+handsfree-driver-linux.workspace = true
+handsfree-brain.workspace = true
+serde_json.workspace = true

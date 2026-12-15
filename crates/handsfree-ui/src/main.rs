@@ -836,7 +836,7 @@ impl HandsFreeApp {
                             .corner_radius(CornerRadius::same(8))
                             .inner_margin(Margin::symmetric(10, 7))
                             .show(ui, |ui| {
-                                ui.horizontal(|ui| {
+                                ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                                     ui.spacing_mut().item_spacing = Vec2::new(6.0, 0.0);
                                     let (dot_rect, _) =
                                         ui.allocate_exact_size(Vec2::splat(8.0), Sense::hover());

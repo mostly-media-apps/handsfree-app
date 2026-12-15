@@ -24,6 +24,28 @@ Public feedback and bug tracker for **HandsFree** (voice control for Apple Silic
 > **Help fix a bug, give a friend HandsFree.**
 > If your report helps us fix a bug or a crash, we send you a free HandsFree licence to give to a friend. [How it works →](https://handsfree.one/rewards)
 
+## How it works
+
+Everything below runs on your Mac. No audio, screenshots or text are sent to a server, and it keeps working with Wi-Fi off.
+
+```mermaid
+flowchart LR
+    V[You speak<br/>after the wake word] --> S[Speech to text<br/>on your Mac]
+    S --> I{Instant command?<br/>scroll, open, press, type}
+    I -->|yes| A
+    I -->|no| D[Local model on your Mac<br/>picks the target and the steps]
+    R[Reads the screen<br/>Accessibility names, on-screen text] --> D
+    R --> I
+    D --> A[Acts<br/>press, click, type, scroll]
+    A --> C[Checks the result<br/>on the fresh screen]
+    C -.->|missed| D
+```
+
+1. **Hear.** HandsFree listens for its wake word, then turns your words into text with on-device speech recognition.
+2. **Read.** It reads the window in front through macOS Accessibility: button names, fields, menus and links. With Screen Recording on, it can also read text drawn on screen.
+3. **Decide.** Common commands like "scroll down", "open Safari" or "press Send" match instantly. Anything else goes to a small model that runs on your Mac and picks what to press.
+4. **Act and check.** It presses the control through Accessibility, or clicks, types and scrolls like you would, then looks at the screen again to confirm it worked. It asks before anything you can't undo, like sending or deleting.
+
 ## Where to report
 
 | What you need | Best place |
